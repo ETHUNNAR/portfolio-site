@@ -5,36 +5,61 @@ export const translations = {
     // Hero Section
     location: "Odense, Denmark",
     name: "Vi The Ngo",
-    title: "Software Developer",
-    bio: "B.Eng. in Software Technology from SDU. Experienced with Angular, React, TypeScript, and full-stack development at Universal Robots. Passionate about building scalable solutions with real impact.",
-    viewMyWork: "View My Work",
-    getInTouch: "Get In Touch",
+    title: "Full Stack Developer",
+    bio: "I specialize in React, Next.js and TypeScript. I take ownership of the whole solution, from interface to integrations and operations, and I'm used to making complex systems simple for the people who use them.",
+    viewMyWork: "View my work",
+    getInTouch: "Get in touch",
+    heroProject: {
+      title: "Customer portal at Forsia Forsikring",
+      context: "Taken over from an external agency, with me as the only in-house developer",
+      before: "Developed by",
+      beforeValue: "External agency",
+      after: "Now",
+      afterValue: "In-house",
+      parts: ["Frontend", "API", "Data", "Operations"],
+    },
 
     // Skills Section
-    technicalSkills: "Technical Skills",
-    skillsSubtitle: "Technologies and tools I use to bring ideas to life",
+    technicalSkills: "Technical skills",
+    skillsSubtitle: "Languages, frameworks and tools I work with",
     skillCategories: {
       languages: "Languages",
       frontend: "Frontend",
-      backendData: "Backend & Data",
+      backendData: "Backend and data",
       mobile: "Mobile",
-      devopsTools: "DevOps & Tools",
-      cloudServices: "Cloud & Services",
+      devopsTools: "DevOps and tools",
+      cloudServices: "Cloud and services",
       testing: "Testing",
     },
 
     // Experience Section
-    experienceProjects: "Experience & Projects",
-    experienceSubtitle: "My professional journey and the things I've built along the way",
-    workExperience: "Work Experience",
+    experienceProjects: "Experience and projects",
+    experienceSubtitle: "Work and education by year, then personal projects",
+    workExperience: "Work experience",
     education: "Education",
     projectsTitle: "Projects",
-    bachelorsThesis: "Bachelor's Thesis",
-    personalProject: "Personal Project",
-    mobileApp: "Mobile App",
-    productionDeployed: "Production Deployed",
-    serverless: "Serverless",
-    crossPlatform: "Cross-Platform",
+    bachelorsThesis: "Bachelor's thesis",
+    personalProject: "Personal project",
+    mobileApp: "Mobile app",
+    productionDeployed: "in production",
+    serverless: "serverless",
+    crossPlatform: "cross-platform",
+
+    // Forsia
+    selectedResult: "Selected result",
+    forsia: {
+      title: "Forsia Forsikring",
+      position: "Full Stack Developer • April 2026 – present • Odense, Denmark",
+      summary: "I have technical responsibility for a customer portal in the insurance industry. I took it over from an external agency and now develop it as the only in-house developer, following each task from idea and scoping to finished solution.",
+      points: [
+        "Build user-facing solutions in React, Next.js and TypeScript, from interface to API and data",
+        "Connect modern web solutions with complex business systems and external APIs",
+        "Learned a large existing codebase and now develop it further independently",
+        "Find and fix production errors, and improve monitoring, stability and security",
+        "Turn business needs into technical solutions together with product, UX, backend and legal"
+      ],
+      result: "Led the migration of a business-critical address integration to a new national service before the old one shut down."
+    },
 
     // Sneakerzone
     sneakerzone: {
@@ -77,10 +102,11 @@ export const translations = {
 
     // Migration Tool
     migrationTool: {
-      title: "Migration Tool for Polyscope X",
+      title: "Migration tool for Polyscope X",
       description: "Automated migration system for Universal Robots customers transitioning to the new Polyscope X platform.",
       metrics: {
-        onboarding: "Onboarding time reduction",
+        onboardingValue: "2 weeks → 3 days",
+        onboarding: "Onboarding time",
         accuracy: "Conversion accuracy",
         configs: "Configurations analyzed",
         tickets: "Support tickets"
@@ -94,9 +120,9 @@ export const translations = {
     // ResumeAI
     resumeAI: {
       title: "ResumeAI",
-      description: "AI-powered CV analyzer that matches resumes to job descriptions and provides actionable feedback on ATS compatibility.",
+      description: "Compares a CV with a job description and gives feedback on how well it will pass an applicant tracking system (ATS).",
       points: [
-        "Multi-LLM integration via Pewer.js cloud platform",
+        "Multi-LLM integration via Puter.js cloud platform",
         "PDF upload with automatic image conversion",
         "Detailed feedback on tone, skills, structure & content"
       ]
@@ -118,46 +144,71 @@ export const translations = {
     ],
 
     // Contact Section
-    letsConnect: "Let's Connect",
-    contactSubtitle: "I'm currently looking for new opportunities. Whether you have a question or just want to say hi, feel free to reach out!",
+    letsConnect: "Get in touch",
+    contactSubtitle: "Questions and interesting projects are always welcome.",
 
     // Footer
-    footerText: "Built with Next.js, Tailwind CSS & Framer Motion."
+    footerText: "Built with Next.js and Tailwind CSS"
   },
   da: {
     // Hero Section
     location: "Odense, Danmark",
     name: "Vi The Ngo",
-    title: "Softwareudvikler",
-    bio: "B.Eng. i Softwareteknologi fra SDU. Erfaring med Angular, React, TypeScript og full-stack udvikling hos Universal Robots. Passioneret omkring at bygge skalerbare løsninger med reel indvirkning.",
-    viewMyWork: "Se Mit Arbejde",
-    getInTouch: "Kontakt Mig",
+    title: "Full Stack Developer",
+    bio: "Jeg har speciale i React, Next.js og TypeScript. Jeg tager ejerskab over hele løsningen, fra brugerflade til integrationer og drift, og er vant til at gøre komplekse systemer enkle for brugerne.",
+    viewMyWork: "Se mit arbejde",
+    getInTouch: "Kontakt mig",
+    heroProject: {
+      title: "Kundeportal hos Forsia Forsikring",
+      context: "Overtaget fra et eksternt bureau, med mig som eneste interne udvikler",
+      before: "Udviklet af",
+      beforeValue: "Eksternt bureau",
+      after: "Nu",
+      afterValue: "In-house",
+      parts: ["Frontend", "API", "Data", "Drift"],
+    },
 
     // Skills Section
-    technicalSkills: "Tekniske Færdigheder",
-    skillsSubtitle: "Teknologier og værktøjer jeg bruger til at bringe ideer til live",
+    technicalSkills: "Tekniske færdigheder",
+    skillsSubtitle: "Sprog, frameworks og værktøjer jeg arbejder med",
     skillCategories: {
       languages: "Programmeringssprog",
       frontend: "Frontend",
-      backendData: "Backend & Data",
+      backendData: "Backend og data",
       mobile: "Mobil",
-      devopsTools: "DevOps & Værktøjer",
-      cloudServices: "Cloud & Tjenester",
+      devopsTools: "DevOps og værktøjer",
+      cloudServices: "Cloud og tjenester",
       testing: "Testing",
     },
 
     // Experience Section
-    experienceProjects: "Erfaring & Projekter",
-    experienceSubtitle: "Min professionelle rejse og de ting jeg har bygget undervejs",
+    experienceProjects: "Erfaring og projekter",
+    experienceSubtitle: "Arbejde og uddannelse efter år, derefter personlige projekter",
     workExperience: "Erhvervserfaring",
     education: "Uddannelse",
     projectsTitle: "Projekter",
     bachelorsThesis: "Bachelorprojekt",
-    personalProject: "Personligt Projekt",
-    mobileApp: "Mobil App",
-    productionDeployed: "Produktionsdeploy",
-    serverless: "Serverless",
-    crossPlatform: "Cross-Platform",
+    personalProject: "Personligt projekt",
+    mobileApp: "Mobilapp",
+    productionDeployed: "i produktion",
+    serverless: "serverless",
+    crossPlatform: "cross-platform",
+
+    // Forsia
+    selectedResult: "Udvalgt resultat",
+    forsia: {
+      title: "Forsia Forsikring",
+      position: "Full Stack Developer • April 2026 – nu • Odense, Danmark",
+      summary: "Jeg har det tekniske ansvar for en kundeportal i forsikringsbranchen, som jeg har overtaget fra et eksternt bureau og nu udvikler som eneste interne udvikler. Jeg arbejder i hele stacken og følger opgaverne fra idé og afklaring til færdig løsning.",
+      points: [
+        "Bygger brugervendte løsninger i React, Next.js og TypeScript, fra brugerflade til API og data",
+        "Forbinder moderne webløsninger med komplekse forretningssystemer og eksterne API'er",
+        "Har sat mig ind i en stor eksisterende kodebase og videreudvikler den selvstændigt",
+        "Finder og retter fejl i produktion og forbedrer overvågning, stabilitet og sikkerhed",
+        "Omsætter forretningens behov til tekniske løsninger sammen med produkt, UX, backend og jura"
+      ],
+      result: "Stod for migreringen af en forretningskritisk adresseintegration til en ny national tjeneste, inden den gamle lukkede."
+    },
 
     // Sneakerzone
     sneakerzone: {
@@ -203,7 +254,8 @@ export const translations = {
       title: "Migreringsværktøj til Polyscope X",
       description: "Automatiseret migreringssystem for Universal Robots kunder der overgår til den nye Polyscope X platform.",
       metrics: {
-        onboarding: "Reduktion i onboarding tid",
+        onboardingValue: "2 uger → 3 dage",
+        onboarding: "Onboardingtid",
         accuracy: "Konverteringsnøjagtighed",
         configs: "Konfigurationer analyseret",
         tickets: "Support tickets"
@@ -217,9 +269,9 @@ export const translations = {
     // ResumeAI
     resumeAI: {
       title: "ResumeAI",
-      description: "AI-drevet CV-analyseværktøj der matcher CV'er til jobbeskrivelser og giver handlingsrettet feedback om ATS-kompatibilitet.",
+      description: "Sammenligner et CV med et jobopslag og giver feedback på, hvor godt det klarer sig i et rekrutteringssystem (ATS).",
       points: [
-        "Multi-LLM integration via Pewer.js cloud platform",
+        "Multi-LLM integration via Puter.js cloud platform",
         "PDF-upload med automatisk billedkonvertering",
         "Detaljeret feedback om tone, færdigheder, struktur & indhold"
       ]
@@ -241,11 +293,11 @@ export const translations = {
     ],
 
     // Contact Section
-    letsConnect: "Lad Os Komme i Kontakt",
-    contactSubtitle: "Jeg søger i øjeblikket nye muligheder. Uanset om du har et spørgsmål eller bare vil sige hej, er du velkommen til at kontakte mig!",
+    letsConnect: "Kontakt mig",
+    contactSubtitle: "Spørgsmål og spændende projekter er altid velkomne.",
 
     // Footer
-    footerText: "Bygget med Next.js, Tailwind CSS & Framer Motion."
+    footerText: "Bygget med Next.js og Tailwind CSS"
   }
 };
 

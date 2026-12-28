@@ -7,19 +7,19 @@ export function LanguageToggle() {
 
   return (
     <div
-      className="fixed top-6 right-6 z-50 hero-fade-in"
+      className="absolute right-6 top-6 z-50"
       role="group"
       aria-label="Language selection"
     >
-      <div className="flex items-center gap-2 glass rounded-full p-1">
+      <div className="flex items-center gap-1 rounded-xl border border-line bg-surface-light p-1">
         <button
           onClick={() => setLanguage("en")}
           aria-label="Switch to English"
           aria-pressed={language === "en"}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
             language === "en"
-              ? "bg-accent text-white"
-              : "text-neutral-400 hover:text-white"
+              ? "bg-surface-lighter text-ink"
+              : "text-ink-secondary hover:text-ink"
           }`}
         >
           EN
@@ -28,10 +28,10 @@ export function LanguageToggle() {
           onClick={() => setLanguage("da")}
           aria-label="Skift til dansk"
           aria-pressed={language === "da"}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors ${
             language === "da"
-              ? "bg-accent text-white"
-              : "text-neutral-400 hover:text-white"
+              ? "bg-surface-lighter text-ink"
+              : "text-ink-secondary hover:text-ink"
           }`}
         >
           DA

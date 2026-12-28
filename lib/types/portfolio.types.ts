@@ -1,8 +1,5 @@
-import { LucideIcon } from "lucide-react";
-
 export interface SkillCategory {
   title: string;
-  icon: LucideIcon;
   skills: string[];
 }
 
@@ -34,7 +31,6 @@ export interface ProjectMetric {
 export interface LanguageInfo {
   lang: string;
   level: string;
-  flag: string;
 }
 
 export interface TimelineItem {

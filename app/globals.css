@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Cormorant Garamond", serif;
-  --font-body: "Sora", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --background: #050505;
-  --foreground: #fafafa;
+  color-scheme: dark;
+  --background: #131314;
+  --foreground: #ededec;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 html.lenis, html.lenis body {
@@ -23,113 +23,31 @@ html.lenis, html.lenis body {
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-body), sans-serif;
   background: var(--background);
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #c77d4e;
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Selection */
 ::selection {
-  background: rgba(199, 125, 78, 0.3);
-  color: #fff;
+  background: rgba(199, 125, 78, 0.35);
 }
 
-/* Noise overlay */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #c77d4e 0%, #e8a673 50%, #c77d4e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glass effect */
-.glass {
-  background: rgba(20, 20, 20, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Skill badge hover */
-.skill-badge {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.skill-badge:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(199, 125, 78, 0.15);
-}
-
-/* Project card */
-.project-card {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-}
-
-/* Animated underline */
-.animated-underline {
-  position: relative;
-}
-
-.animated-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: linear-gradient(90deg, #c77d4e, #e8a673);
-  transition: width 0.3s ease;
-}
-
-.animated-underline:hover::after {
-  width: 100%;
-}
-
-/* Hero CSS animations — replaces framer-motion for LCP */
 .hero-fade-in {
-  animation: heroFadeIn 0.8s ease-out both;
+  animation: heroFadeIn 0.45s var(--ease-out) both;
 }
 
 @keyframes heroFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -137,11 +55,146 @@ body {
   }
 }
 
-.animate-scroll-dot {
-  animation: scrollDot 1.5s ease-in-out infinite;
+/* The drilled plate behind the page */
+.plate-background {
+  background-image: radial-gradient(circle, rgba(237, 237, 236, 0.1) 1.25px, transparent 1.75px);
 }
 
-@keyframes scrollDot {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+/* Press feedback for links that look like buttons */
+.pressable {
+  transition: background-color 150ms ease, transform 160ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Hero plate: each pin slides from the agency's row to the in-house one
+   and turns copper, then the copper line joins them. Waits until RouteReveal sees it on screen. */
+.route-line,
+.route-pin,
+.route-pin-steel {
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.route-line {
+  animation-name: routeLine;
+  animation-duration: 600ms;
+  animation-delay: 1200ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+.route-pin {
+  animation-name: routePin;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The finished pin is copper, with the steel one faded out on top */
+.route-pin-steel {
+  opacity: 0;
+  animation-name: routePinSteel;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+[data-visible="true"] .route-line,
+[data-visible="true"] .route-pin,
+[data-visible="true"] .route-pin-steel {
+  animation-play-state: running;
+}
+
+@keyframes routeLine {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes routePin {
+  from {
+    transform: translateY(-104px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes routePinSteel {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Without scripts nothing would start the reveal, so show it finished */
+@media (scripting: none) {
+  .route-line,
+  .route-pin,
+  .route-pin-steel {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-in,
+  .route-line,
+  .route-pin,
+  .route-pin-steel {
+    animation: none;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+}
+
+/* Timeline: [data-live] is set once the route draws itself on scroll */
+[data-live] .timeline-dot {
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out);
+}
+
+[data-live] li:not([data-reached]) .timeline-dot {
+  background-color: #131314;
+  border-color: #4a4a4e;
+  transform: scale(0.75);
+}
+
+[data-live] .timeline-year {
+  transition: color 400ms ease;
+}
+
+[data-live] li:not([data-reached]) .timeline-year {
+  color: #8b8b90;
+}
+
+[data-live] li[data-active] .timeline-year {
+  color: #e8a673;
+}
+
+[data-live] .timeline-entry {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+[data-live] li:not([data-seen]) .timeline-entry:not(:focus-within) {
+  opacity: 0.15;
+  transform: translateY(32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-tail {
+    display: none;
+  }
+}
+
+@media print {
+  [data-live] li .timeline-entry {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
