@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Mail, Phone, Linkedin, ExternalLink } from "lucide-react";
 
 interface ContactSectionProps {
@@ -10,28 +9,16 @@ export function ContactSection({ title, subtitle }: ContactSectionProps) {
   return (
     <section id="contact" className="py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12 section-fade-in">
           <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
             {title}
           </h2>
           <p className="text-neutral-500 max-w-xl mx-auto">
             {subtitle}
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-center gap-6"
-        >
+        <div className="flex flex-col md:flex-row items-center justify-center gap-6 section-fade-in [animation-delay:0.2s]">
           <a
             href="mailto:vithe.ngo@gmail.com"
             className="flex items-center gap-3 px-6 py-4 glass rounded-2xl hover:border-accent/30 transition-all duration-300 group"
@@ -64,7 +51,7 @@ export function ContactSection({ title, subtitle }: ContactSectionProps) {
             </span>
             <ExternalLink className="w-4 h-4 text-neutral-500" />
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

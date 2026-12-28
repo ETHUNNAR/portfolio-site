@@ -28,6 +28,12 @@ interface BatchChange {
   newValue: unknown;
 }
 
+export async function GET() {
+  const { fetchAllServerData } = await import("@/lib/data/fetch-server");
+  const data = await fetchAllServerData();
+  return NextResponse.json(data);
+}
+
 export async function POST(request: NextRequest) {
   const supabase = await createClient();
 

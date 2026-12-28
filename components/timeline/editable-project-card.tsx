@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Trash2, Loader2, Pencil } from "lucide-react";
 import { useAdmin } from "@/lib/admin-context";
 import { createClient } from "@/lib/supabase/client";
@@ -128,10 +129,13 @@ export function EditableProjectCard({
                 onClick={() => setExpandedImage(url)}
                 className="relative aspect-video rounded-lg overflow-hidden border border-neutral-800 hover:border-accent/50 transition-colors"
               >
-                <img
+                <Image
                   src={url}
                   alt={`${title} - Screenshot ${idx + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
                 />
               </button>
             ))}
@@ -144,10 +148,13 @@ export function EditableProjectCard({
           className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={() => setExpandedImage(null)}
         >
-          <img
+          <Image
             src={expandedImage}
             alt="Expanded view"
+            width={1200}
+            height={800}
             className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            sizes="90vw"
           />
         </div>
       )}

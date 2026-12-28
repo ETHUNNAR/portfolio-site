@@ -4,7 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
 import { AdminProvider } from "@/lib/admin-context";
 import { LanguageToggle } from "@/components/language-toggle";
-import { EditModeToolbar } from "@/components/admin/edit-mode-toolbar";
+import { LazyEditModeToolbar } from "@/components/admin/lazy-edit-mode-toolbar";
 import { Analytics } from "@vercel/analytics/react";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -130,7 +130,7 @@ export default function RootLayout({
               <div className="noise-overlay" aria-hidden="true" />
               <LanguageToggle />
               {children}
-              <EditModeToolbar />
+              <LazyEditModeToolbar />
               <Analytics />
             </AdminProvider>
           </LanguageProvider>

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { LanguageInfo } from "@/lib/types/portfolio.types";
 
 interface LanguagesSectionProps {
@@ -10,13 +9,7 @@ export function LanguagesSection({ title, languages }: LanguagesSectionProps) {
   return (
     <section className="py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="glass rounded-3xl p-8 md:p-12"
-        >
+        <div className="glass rounded-3xl p-8 md:p-12 section-fade-in">
           <h2 className="text-3xl font-display font-bold text-white mb-8 text-center">
             {title}
           </h2>
@@ -31,7 +24,7 @@ export function LanguagesSection({ title, languages }: LanguagesSectionProps) {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

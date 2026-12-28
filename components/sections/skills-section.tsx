@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { LucideIcon, Trash2, Loader2 } from "lucide-react";
 import { EditableText } from "@/components/admin/editable-text";
 import { EditableList } from "@/components/admin/editable-list";
@@ -51,13 +50,9 @@ function SkillCategoryCard({
   };
 
   return (
-    <motion.div
-      key={category.id}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      className="glass rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 relative group"
+    <div
+      className="glass rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 relative group section-fade-in"
+      style={{ animationDelay: `${index * 0.1}s` }}
     >
       {isEditMode && onDelete && (
         <button
@@ -100,7 +95,7 @@ function SkillCategoryCard({
         )}
         placeholder="Add a skill..."
       />
-    </motion.div>
+    </div>
   );
 }
 
@@ -110,20 +105,14 @@ export function SkillsSection({ title, subtitle, categories, onRefresh }: Skills
   return (
     <section className="py-20 px-6">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 section-fade-in">
           <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
             {title}
           </h2>
           <p className="text-neutral-500 max-w-xl mx-auto">
             {subtitle}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category, index) => (

@@ -121,6 +121,22 @@ body {
   width: 100%;
 }
 
+/* Section scroll-reveal animation */
+.section-fade-in {
+  animation: sectionFadeIn 0.6s ease-out both;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Hero CSS animations — replaces framer-motion for LCP */
 .hero-fade-in {
   animation: heroFadeIn 0.8s ease-out both;

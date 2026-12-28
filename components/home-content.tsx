@@ -1,22 +1,28 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useCallback, useMemo, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
-import { usePortfolioData } from "@/lib/hooks/use-portfolio-data";
 import { getSkillCategories } from "@/lib/data/skills.data";
 import { getLanguages } from "@/lib/data/languages.data";
 import { getTimelineData } from "@/lib/data/timeline.data";
 import { getEditableTimelineData } from "@/lib/data/editable-timeline.data";
+import {
+  mapSkills,
+  mapWorkExperiences,
+  mapEducation,
+  mapProjects,
+  mapLanguages,
+} from "@/lib/data/map-server-data";
 import { HeroSection } from "@/components/sections/hero-section";
+import type { ServerData } from "@/lib/data/fetch-server";
 
 const SkillsSection = dynamic(
   () =>
     import("@/components/sections/skills-section").then(
       (mod) => mod.SkillsSection
     ),
-  {
-    loading: () => <SectionSkeleton />,
-  }
+  { loading: () => <SectionSkeleton /> }
 );
 
 const ExperienceSection = dynamic(
@@ -24,9 +30,7 @@ const ExperienceSection = dynamic(
     import("@/components/sections/experience-section").then(
       (mod) => mod.ExperienceSection
     ),
-  {
-    loading: () => <SectionSkeleton />,
-  }
+  { loading: () => <SectionSkeleton /> }
 );
 
 const LanguagesSection = dynamic(
@@ -34,9 +38,7 @@ const LanguagesSection = dynamic(
     import("@/components/sections/languages-section").then(
       (mod) => mod.LanguagesSection
     ),
-  {
-    loading: () => <SectionSkeleton height="h-48" />,
-  }
+  { loading: () => <SectionSkeleton height="h-48" /> }
 );
 
 const ContactSection = dynamic(
@@ -44,16 +46,12 @@ const ContactSection = dynamic(
     import("@/components/sections/contact-section").then(
       (mod) => mod.ContactSection
     ),
-  {
-    loading: () => <SectionSkeleton height="h-48" />,
-  }
+  { loading: () => <SectionSkeleton height="h-48" /> }
 );
 
 const Footer = dynamic(
   () => import("@/components/layout/footer").then((mod) => mod.Footer),
-  {
-    loading: () => <div className="h-16" />,
-  }
+  { loading: () => <div className="h-16" /> }
 );
 
 function SectionSkeleton({ height = "h-64" }: { height?: string }) {
@@ -72,80 +70,71 @@ function SectionSkeleton({ height = "h-64" }: { height?: string }) {
   );
 }
 
-function LoadingSkeleton() {
-  return (
-    <main id="main-content" className="min-h-screen bg-surface">
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center animate-pulse">
-          <div className="h-8 w-48 bg-surface-lighter rounded-full mx-auto mb-8" />
-          <div className="h-16 w-80 bg-surface-lighter rounded-lg mx-auto mb-6" />
-          <div className="h-6 w-56 bg-surface-light rounded-lg mx-auto mb-8" />
-          <div className="h-4 w-[28rem] max-w-full bg-surface-light rounded-lg mx-auto mb-12" />
-          <div className="flex gap-4 justify-center">
-            <div className="h-12 w-36 bg-surface-lighter rounded-full" />
-            <div className="h-12 w-36 bg-surface-light rounded-full" />
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+interface HomeContentProps {
+  serverData: ServerData;
 }
 
-export function HomeContent() {
-  const { t } = useLanguage();
-  const {
-    skills,
-    workExperiences,
-    education,
-    projects,
-    languages: dbLanguages,
-    isLoading,
-    isUsingSupabase,
-    refetch,
-  } = usePortfolioData();
+export function HomeContent({ serverData }: HomeContentProps) {
+  const { language, t } = useLanguage();
+  const [freshData, setFreshData] = useState<ServerData | null>(null);
 
-  if (isLoading) {
-    return <LoadingSkeleton />;
-  }
+  const data = freshData || serverData;
 
-  const staticSkillCategories = getSkillCategories(t);
-  const staticLanguages = getLanguages(t);
-  const staticTimelineData = getTimelineData(t);
+  const refetch = useCallback(async () => {
+    try {
+      const res = await fetch("/api/content/batch");
+      if (!res.ok) {
+        console.error("Refetch failed:", res.status);
+        return;
+      }
+      const json = await res.json();
+      setFreshData(json);
+    } catch (err) {
+      console.error("Refetch failed:", err);
+    }
+  }, []);
 
-  const skillCategories =
-    isUsingSupabase && skills.length > 0
-      ? skills
-      : staticSkillCategories.map((cat, index) => ({
-          id: `static-${index}`,
-          title: cat.title,
-          icon: cat.icon,
-          iconName: "Code2",
-          skills: cat.skills,
-        }));
+  const skillCategories = useMemo(() => {
+    if (data.isUsingSupabase && data.skills.length > 0) {
+      return mapSkills(data.skills, language);
+    }
+    return getSkillCategories(t).map((cat, index) => ({
+      id: `static-${index}`,
+      title: cat.title,
+      icon: cat.icon,
+      iconName: "Code2",
+      skills: cat.skills,
+    }));
+  }, [data.isUsingSupabase, data.skills, language, t]);
 
-  const languagesData =
-    isUsingSupabase && dbLanguages.length > 0
-      ? dbLanguages.map((l) => ({
-          lang: l.lang,
-          level: l.level,
-          flag: l.flag,
-        }))
-      : staticLanguages;
+  const languagesData = useMemo(() => {
+    if (data.isUsingSupabase && data.languages.length > 0) {
+      return mapLanguages(data.languages, language);
+    }
+    return getLanguages(t);
+  }, [data.isUsingSupabase, data.languages, language, t]);
 
-  const hasTimelineData =
-    workExperiences.length > 0 ||
-    education.length > 0 ||
-    projects.length > 0;
-  const timelineData =
-    isUsingSupabase && hasTimelineData
-      ? getEditableTimelineData({
-          t,
-          workExperiences,
-          education,
-          projects,
-          onAdd: refetch,
-        })
-      : staticTimelineData;
+  const timelineData = useMemo(() => {
+    if (!data.isUsingSupabase) {
+      return getTimelineData(t);
+    }
+
+    const workExperiences = mapWorkExperiences(data.workExperiences, language);
+    const education = mapEducation(data.education, language);
+    const projects = mapProjects(data.projects, language);
+
+    if (workExperiences.length === 0 && education.length === 0 && projects.length === 0) {
+      return getTimelineData(t);
+    }
+
+    return getEditableTimelineData({
+      t,
+      workExperiences,
+      education,
+      projects,
+      onAdd: refetch,
+    });
+  }, [data, language, t, refetch]);
 
   return (
     <main id="main-content" className="min-h-screen bg-surface">
