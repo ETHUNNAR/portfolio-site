@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Analytics } from "@vercel/analytics/react";
+import { PlateBackground } from "@/components/plate-background";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
 const cormorant = Cormorant_Garamond({
@@ -109,6 +110,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <PlateBackground />
         <SmoothScroll>
           <LanguageProvider>
             <a

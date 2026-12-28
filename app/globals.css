@@ -55,6 +55,11 @@ button:focus-visible {
   }
 }
 
+/* The drilled plate behind the page */
+.plate-background {
+  background-image: radial-gradient(circle, rgba(237, 237, 236, 0.1) 1.25px, transparent 1.75px);
+}
+
 /* Press feedback for links that look like buttons */
 .pressable {
   transition: background-color 150ms ease, transform 160ms var(--ease-out);

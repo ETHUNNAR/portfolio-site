@@ -15,7 +15,7 @@ export function HomeContent() {
   const { t } = useLanguage();
 
   return (
-    <main id="main-content" className="min-h-screen bg-surface">
+    <main id="main-content" className="min-h-screen">
       <HeroSection
         location={t.location}
         name={t.name}
