@@ -34,13 +34,13 @@ export function HeroSection({
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#experience"
-              className="flex h-12 items-center rounded-lg bg-ink px-5 font-medium text-surface transition-colors hover:bg-white"
+              className="flex h-12 items-center rounded-lg bg-ink px-5 font-medium text-surface pressable hover:bg-white"
             >
               {viewMyWorkText}
             </a>
             <a
               href="#contact"
-              className="flex h-12 items-center rounded-lg border border-line bg-surface-light px-5 font-medium text-ink transition-colors hover:bg-surface-lighter"
+              className="flex h-12 items-center rounded-lg border border-line bg-surface-light px-5 font-medium text-ink pressable hover:bg-surface-lighter"
             >
               {getInTouchText}
             </a>

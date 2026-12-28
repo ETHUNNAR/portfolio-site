@@ -22,7 +22,7 @@ export function ContactSection({ title, subtitle }: ContactSectionProps) {
             <a
               href={href}
               {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className="flex h-14 items-center gap-3 rounded-lg border border-line bg-surface-light px-4 text-[15px] text-ink transition-colors hover:bg-surface-lighter"
+              className="flex h-14 items-center gap-3 rounded-lg border border-line bg-surface-light px-4 text-[15px] text-ink pressable hover:bg-surface-lighter"
             >
               <Icon size={18} strokeWidth={1.5} className="shrink-0 text-ink-secondary" aria-hidden="true" />
               {text}

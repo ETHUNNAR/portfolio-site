@@ -1,3 +1,5 @@
+import { RouteReveal } from "@/components/route-reveal";
+
 interface RoutePlateProps {
   title: string;
   context: string;
@@ -21,17 +23,19 @@ const afterHoles = [0, 1, 2].map((i) => ({ x: FIRST + i * STEP, y: 32 }));
 const rowEnd = FIRST + 6 * STEP;
 const beforePath = `M${FIRST} 32H${rowEnd}a36 36 0 0 1 0 72H${FIRST}`;
 const afterPath = `M${FIRST} 32H${FIRST + 2 * STEP}`;
+// When the line, which starts at 300ms, reaches each hole
+const pinDelays = [250, 580, 760];
 
-function Hole({ x, y, pinned = false }: { x: number; y: number; pinned?: boolean }) {
+function Hole({ x, y, pinDelay }: { x: number; y: number; pinDelay?: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <circle r="15" fill="url(#plate-rim)" />
       <circle r="12.5" fill="url(#plate-bore)" />
-      {pinned && (
-        <>
+      {pinDelay !== undefined && (
+        <g className="route-pin" style={{ animationDelay: `${pinDelay}ms` }}>
           <circle r="9.5" fill="url(#plate-pin)" />
           <circle r="4" fill="#7d4826" />
-        </>
+        </g>
       )}
     </g>
   );
@@ -99,13 +103,22 @@ export function RoutePlate({
           {afterValue}
         </span>
       </div>
-      <svg viewBox="0 0 500 64" className="mt-3 block w-full" aria-hidden="true">
-        <Groove d={afterPath} />
-        <path d={afterPath} stroke="url(#plate-copper)" strokeWidth="6" fill="none" />
-        {afterHoles.map((hole) => (
-          <Hole key={hole.x} {...hole} pinned />
-        ))}
-      </svg>
+      <RouteReveal>
+        <svg viewBox="0 0 500 64" className="mt-3 block w-full" aria-hidden="true">
+          <Groove d={afterPath} />
+          <rect
+            className="route-line"
+            x={FIRST}
+            y="29"
+            width={2 * STEP}
+            height="6"
+            fill="url(#plate-copper)"
+          />
+          {afterHoles.map((hole, index) => (
+            <Hole key={hole.x} {...hole} pinDelay={pinDelays[index]} />
+          ))}
+        </svg>
+      </RouteReveal>
 
       <p className="mt-3 text-sm text-ink-muted">{caption}</p>
     </figure>
