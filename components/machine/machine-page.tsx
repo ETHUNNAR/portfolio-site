@@ -44,9 +44,13 @@ export function MachinePage() {
           <a href="#skills">{t.menu.skills}</a>
           <a href="#contact">{t.menu.contact}</a>
         </nav>
-        <button type="button" lang={other} onClick={() => setLanguage(other)}>
-          {other === "da" ? "Dansk" : "English"}
-        </button>
+        <div className={styles.switches}>
+          {/* A full page load on purpose: the two designs have their own layouts */}
+          <a href="/original">{t.designs.original}</a>
+          <button type="button" lang={other} onClick={() => setLanguage(other)}>
+            {other === "da" ? "Dansk" : "English"}
+          </button>
+        </div>
       </header>
 
       <main id="main-content">
@@ -172,7 +176,10 @@ export function MachinePage() {
             </a>
           </p>
           <footer>
-            © {new Date().getFullYear()} Vi The Ngo. {t.footerText}
+            <span>
+              © {new Date().getFullYear()} Vi The Ngo. {t.footerText}
+            </span>
+            <a href="/original">{t.designs.original}</a>
           </footer>
         </section>
       </main>

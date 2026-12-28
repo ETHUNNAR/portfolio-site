@@ -1,58 +1,7 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
-import "./globals.css";
-import { LanguageProvider } from "@/lib/language-context";
 import { Analytics } from "@vercel/analytics/react";
+import { ReactNode } from "react";
 import { SmoothScroll } from "@/components/smooth-scroll";
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
-
-export const metadata: Metadata = {
-  title: "Vi The Ngo | Full Stack Developer",
-  description:
-    "Full-stack developer specializing in React, Next.js and TypeScript. Based in Odense, Denmark.",
-  keywords: [
-    "full stack developer",
-    "software developer",
-    "frontend",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Angular",
-    "full-stack",
-    "Denmark",
-  ],
-  authors: [{ name: "Vi The Ngo" }],
-  metadataBase: new URL("https://vithengo.com"),
-  openGraph: {
-    title: "Vi The Ngo | Full Stack Developer",
-    description:
-      "Full-stack developer specializing in React, Next.js and TypeScript.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Vi The Ngo Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vi The Ngo | Full Stack Developer",
-    description:
-      "Full-stack developer specializing in React, Next.js and TypeScript.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    languages: {
-      en: "/",
-      da: "/?lang=da",
-    },
-  },
-};
+import { LanguageProvider } from "@/lib/language-context";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -81,15 +30,20 @@ const jsonLd = {
   sameAs: ["https://www.linkedin.com/in/vi-the-ngo/"],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+interface SiteDocumentProps {
+  /** The font variables of the design */
+  fonts: string;
+  /** Drawn behind the page */
+  background?: ReactNode;
+  children: ReactNode;
+}
+
+/** Everything the two designs share: the document, language, smooth scrolling and analytics. */
+export function SiteDocument({ fonts, background, children }: SiteDocumentProps) {
   return (
     <html
       lang="en"
-      className={bricolage.variable}
+      className={fonts}
     >
       <head>
         <link rel="preconnect" href="https://vitals.vercel-insights.com" />
@@ -100,6 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        {background}
         <SmoothScroll>
           <LanguageProvider>
             <a

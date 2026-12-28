@@ -45,7 +45,7 @@
   font-weight: 600;
 }
 
-.header nav {
+.header :is(nav, .switches) {
   display: flex;
   gap: clamp(1rem, 2.5vw, 2.25rem);
 }
@@ -528,9 +528,30 @@
 }
 
 .contact footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
   margin-top: clamp(4rem, 8vw, 8rem);
   color: var(--soft);
   font-size: 0.9375rem;
+}
+
+.contact footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Phones have no room for it in the menu, so there it is only at the bottom */
+@media (max-width: 600px) {
+  .switches a {
+    display: none;
+  }
 }
 
 /* Upright screens: the machine above, the text below */
