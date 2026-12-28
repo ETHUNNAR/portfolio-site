@@ -19,6 +19,14 @@ export const translations = {
       parts: ["Frontend", "API", "Data", "Operations"],
     },
 
+    journey: {
+      title: "The route so far",
+      subtitle: "Where I started and where I am now",
+      start: "Studies",
+      startPlace: "University of Southern Denmark",
+      now: "Now",
+    },
+
     // Skills Section
     technicalSkills: "Technical skills",
     skillsSubtitle: "Languages, frameworks and tools I work with",
@@ -166,6 +174,14 @@ export const translations = {
       after: "Nu",
       afterValue: "In-house",
       parts: ["Frontend", "API", "Data", "Drift"],
+    },
+
+    journey: {
+      title: "Ruten indtil nu",
+      subtitle: "Hvor jeg startede, og hvor jeg er nu",
+      start: "Studie",
+      startPlace: "Syddansk Universitet",
+      now: "Nu",
     },
 
     // Skills Section
