@@ -25,15 +25,15 @@ export function HomeContent() {
         getInTouchText={t.getInTouch}
         project={t.heroProject}
       />
-      <SkillsSection
-        title={t.technicalSkills}
-        subtitle={t.skillsSubtitle}
-        categories={getSkillCategories(t)}
-      />
       <ExperienceSection
         title={t.experienceProjects}
         subtitle={t.experienceSubtitle}
         timelineData={getTimelineData(t)}
+      />
+      <SkillsSection
+        title={t.technicalSkills}
+        subtitle={t.skillsSubtitle}
+        categories={getSkillCategories(t)}
       />
       <LanguagesSection title={t.languagesTitle} languages={getLanguages(t)} />
       <ContactSection title={t.letsConnect} subtitle={t.contactSubtitle} />
