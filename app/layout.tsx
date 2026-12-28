@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Sora } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
-import { LanguageToggle } from "@/components/language-toggle";
 import { Analytics } from "@vercel/analytics/react";
-import { PlateBackground } from "@/components/plate-background";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
-const cormorant = Cormorant_Garamond({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-display",
-});
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
   variable: "--font-body",
 });
@@ -99,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${cormorant.variable} ${sora.variable}`}
+      className={bricolage.variable}
     >
       <head>
         <link rel="preconnect" href="https://vitals.vercel-insights.com" />
@@ -110,7 +100,6 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <PlateBackground />
         <SmoothScroll>
           <LanguageProvider>
             <a
@@ -119,7 +108,6 @@ export default function RootLayout({
             >
               Skip to main content
             </a>
-            <LanguageToggle />
             {children}
             <Analytics />
           </LanguageProvider>
