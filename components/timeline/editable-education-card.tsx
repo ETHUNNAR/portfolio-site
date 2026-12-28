@@ -6,6 +6,7 @@ import { EditableText } from "@/components/admin/editable-text";
 import { EditableList } from "@/components/admin/editable-list";
 import { useAdmin } from "@/lib/admin-context";
 import { createClient } from "@/lib/supabase/client";
+import { Entry, entryMetaClass, entryTitleClass, plainListClass } from "./entry";
 
 interface EditableEducationCardProps {
   id: string;
@@ -42,56 +43,52 @@ export function EditableEducationCard({
   };
 
   return (
-    <div className="glass rounded-2xl p-6 project-card relative group">
-      {isEditMode && onDelete && (
-        <button
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="absolute top-4 right-4 p-2 text-neutral-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
-          title="Delete"
-        >
-          {isDeleting ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <Trash2 className="w-4 h-4" />
-          )}
-        </button>
-      )}
-      <div className="flex items-center gap-3 mb-4">
-        <span className="px-3 py-1 text-xs font-mono bg-green-500/20 text-green-400 rounded-full">
-          {label}
-        </span>
-      </div>
-      <EditableText
-        value={title}
-        table="education"
-        id={id}
-        field="title"
-        as="h4"
-        className="text-2xl font-display font-bold text-white mb-2"
-      />
-      <EditableText
-        value={institution}
-        table="education"
-        id={id}
-        field="institution"
-        as="p"
-        className="text-accent text-sm mb-4"
-      />
+    <Entry
+      labels={[label]}
+      actions={
+        isEditMode &&
+        onDelete && (
+          <button
+            onClick={handleDelete}
+            disabled={isDeleting}
+            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-red-500/10 hover:text-red-400"
+            title="Delete"
+          >
+            {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+          </button>
+        )
+      }
+      title={
+        <EditableText
+          value={title}
+          table="education"
+          id={id}
+          field="title"
+          as="h4"
+          className={entryTitleClass}
+        />
+      }
+      meta={
+        <EditableText
+          value={institution}
+          table="education"
+          id={id}
+          field="institution"
+          as="p"
+          className={entryMetaClass}
+        />
+      }
+    >
       <EditableList
         items={competencies}
         table="education"
         id={id}
         field="competencies"
         isTranslated={true}
-        className="flex flex-wrap gap-2"
+        className={plainListClass}
         placeholder="Add competency..."
-        renderItem={(comp) => (
-          <span className="px-3 py-1 text-xs bg-surface-lighter text-neutral-400 rounded-full">
-            {comp}
-          </span>
-        )}
+        renderItem={(comp) => <span>{comp}</span>}
       />
-    </div>
+    </Entry>
   );
 }

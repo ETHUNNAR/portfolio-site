@@ -6,6 +6,7 @@ import { Trash2, Loader2, Pencil } from "lucide-react";
 import { useAdmin } from "@/lib/admin-context";
 import { createClient } from "@/lib/supabase/client";
 import { EditProjectModal } from "@/components/admin/edit-project-modal";
+import { Entry, Metrics, PlainList, PointList, entryTitleClass } from "./entry";
 
 interface EditableProjectCardProps {
   id: string;
@@ -15,8 +16,7 @@ interface EditableProjectCardProps {
   description: string;
   technologies: string[];
   points?: string[];
-  metricValue?: string;
-  metricLabel?: string;
+  metrics?: { value: string; label: string }[];
   imageUrls?: string[];
   onDelete?: () => void;
 }
@@ -29,8 +29,7 @@ export function EditableProjectCard({
   description,
   technologies,
   points,
-  metricValue,
-  metricLabel,
+  metrics = [],
   imageUrls = [],
   onDelete,
 }: EditableProjectCardProps) {
@@ -55,70 +54,39 @@ export function EditableProjectCard({
 
   return (
     <>
-      <div className="glass rounded-2xl p-6 project-card relative group">
-        {isEditMode && onDelete && (
-          <div className="absolute top-4 right-4 flex gap-1 opacity-0 group-hover:opacity-100 transition-all z-10">
-            <button
-              onClick={() => setIsEditOpen(true)}
-              className="p-2 text-neutral-500 hover:text-accent hover:bg-accent/10 rounded-lg transition-all"
-              title="Edit"
-            >
-              <Pencil className="w-4 h-4" />
-            </button>
-            <button
-              onClick={handleDelete}
-              disabled={isDeleting}
-              className="p-2 text-neutral-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
-              title="Delete"
-            >
-              {isDeleting ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Trash2 className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-        )}
-        <div className="flex items-center gap-3 mb-4">
-          <span className="px-3 py-1 text-xs font-mono bg-pink-500/20 text-pink-400 rounded-full">
-            {label}
-          </span>
-          {secondaryLabel && (
-            <span className="px-3 py-1 text-xs font-mono bg-surface-lighter text-neutral-400 rounded-full">
-              {secondaryLabel}
-            </span>
-          )}
-        </div>
-        <h4 className="text-2xl font-display font-bold text-white mb-2">{title}</h4>
-        <p className="text-neutral-300 text-sm mb-4">{description}</p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {technologies.map((tech, idx) => (
-            <span
-              key={idx}
-              className="skill-badge px-3 py-1 text-xs bg-surface-light border border-neutral-800 text-neutral-300 rounded-full"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-        {points && points.length > 0 && (
-          <div className="space-y-2">
-            {points.map((point, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-neutral-400 text-sm">
-                <span className="text-accent mt-1">▹</span>
-                <span>{point}</span>
-              </div>
-            ))}
-          </div>
-        )}
-        {metricValue && metricLabel && (
-          <div className="bg-surface-light rounded-xl p-4 inline-block mt-4">
-            <p className="text-2xl font-display font-bold gradient-text">{metricValue}</p>
-            <p className="text-xs text-neutral-500 mt-1">{metricLabel}</p>
-          </div>
-        )}
+      <Entry
+        featured={metrics.length > 2}
+        labels={[label, secondaryLabel]}
+        actions={
+          isEditMode &&
+          onDelete && (
+            <>
+              <button
+                onClick={() => setIsEditOpen(true)}
+                className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-surface-lighter hover:text-ink"
+                title="Edit"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+              <button
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-red-500/10 hover:text-red-400"
+                title="Delete"
+              >
+                {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+              </button>
+            </>
+          )
+        }
+        title={<h4 className={entryTitleClass}>{title}</h4>}
+      >
+        <p className="mt-2 max-w-[65ch] text-[15px] leading-6 text-ink-secondary">{description}</p>
+        {metrics.length > 0 && <Metrics metrics={metrics} />}
+        {points && points.length > 0 && <PointList points={points} />}
+        <PlainList items={technologies} />
         {imageUrls.length > 0 && (
-          <div className={`grid gap-2 mt-4 ${
+          <div className={`grid gap-2 mt-6 ${
             imageUrls.length === 1 ? 'grid-cols-1' :
             imageUrls.length === 2 ? 'grid-cols-2' :
             'grid-cols-3'
@@ -127,21 +95,21 @@ export function EditableProjectCard({
               <button
                 key={idx}
                 onClick={() => setExpandedImage(url)}
-                className="relative aspect-video rounded-lg overflow-hidden border border-neutral-800 hover:border-accent/50 transition-colors"
+                className="relative aspect-video rounded-lg overflow-hidden border border-line hover:border-ink-muted transition-colors"
               >
                 <Image
                   src={url}
                   alt={`${title} - Screenshot ${idx + 1}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover hover:scale-105 transition-transform duration-300"
+                  className="object-cover"
                   loading="lazy"
                 />
               </button>
             ))}
           </div>
         )}
-      </div>
+      </Entry>
 
       {expandedImage && (
         <div

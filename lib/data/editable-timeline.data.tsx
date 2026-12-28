@@ -52,7 +52,7 @@ export const getEditableTimelineData = ({
   sortedYears.forEach((year) => {
     const group = timelineGroups.get(year)!;
     const content = (
-      <div className="space-y-6">
+      <div className="space-y-12">
         {group.work.map((exp) => (
           <EditableWorkExperienceCard
             key={exp.id}
@@ -96,7 +96,7 @@ export const getEditableTimelineData = ({
     timelineItems.push({
       title: t.projectsTitle || "Projects",
       content: (
-        <div className="space-y-6">
+        <div className="space-y-12">
           {projectItems.map((project) => (
             <EditableProjectCard
               key={project.id}
@@ -106,8 +106,7 @@ export const getEditableTimelineData = ({
               description={project.description}
               technologies={project.technologies}
               points={project.points || undefined}
-              metricValue={project.metrics?.[0]?.value}
-              metricLabel={project.metrics?.[0]?.label}
+              metrics={project.metrics?.map((m) => ({ value: m.value, label: m.label ?? "" }))}
               imageUrls={project.imageUrls}
               onDelete={onAdd}
             />

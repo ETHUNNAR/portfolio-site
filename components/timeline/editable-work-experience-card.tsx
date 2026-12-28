@@ -1,24 +1,11 @@
 "use client";
 
-import { useState, ReactNode } from "react";
+import { useState } from "react";
 import { Trash2, Loader2, Pencil } from "lucide-react";
 import { useAdmin } from "@/lib/admin-context";
 import { createClient } from "@/lib/supabase/client";
 import { EditWorkExperienceModal } from "@/components/admin/edit-work-experience-modal";
-
-function highlightNumbers(text: string): ReactNode[] {
-  const parts = text.split(/(\d+%|\d+\+)/g);
-  return parts.map((part, index) => {
-    if (/^\d+%$|^\d+\+$/.test(part)) {
-      return (
-        <span key={index} className="text-white font-medium">
-          {part}
-        </span>
-      );
-    }
-    return part;
-  });
-}
+import { Entry, PointList, entryMetaClass, entryTitleClass } from "./entry";
 
 interface EditableWorkExperienceCardProps {
   id: string;
@@ -57,46 +44,35 @@ export function EditableWorkExperienceCard({
 
   return (
     <>
-      <div className="glass rounded-2xl p-6 project-card relative group">
-        {isEditMode && onDelete && (
-          <div className="absolute top-4 right-4 flex gap-1 opacity-0 group-hover:opacity-100 transition-all">
-            <button
-              onClick={() => setIsEditOpen(true)}
-              className="p-2 text-neutral-500 hover:text-accent hover:bg-accent/10 rounded-lg transition-all"
-              title="Edit"
-            >
-              <Pencil className="w-4 h-4" />
-            </button>
-            <button
-              onClick={handleDelete}
-              disabled={isDeleting}
-              className="p-2 text-neutral-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
-              title="Delete"
-            >
-              {isDeleting ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Trash2 className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-        )}
-        <div className="flex items-center gap-3 mb-4">
-          <span className="px-3 py-1 text-xs font-mono bg-accent/20 text-accent rounded-full">
-            {label}
-          </span>
-        </div>
-        <h4 className="text-2xl font-display font-bold text-white mb-2">{title}</h4>
-        <p className="text-accent text-sm mb-4">{position}</p>
-        <div className="space-y-3">
-          {points.map((point, idx) => (
-            <div key={idx} className="flex items-start gap-2 text-neutral-300 text-sm">
-              <span className="text-accent mt-1">▹</span>
-              <span>{highlightNumbers(point)}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <Entry
+        labels={[label]}
+        actions={
+          isEditMode &&
+          onDelete && (
+            <>
+              <button
+                onClick={() => setIsEditOpen(true)}
+                className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-surface-lighter hover:text-ink"
+                title="Edit"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+              <button
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-red-500/10 hover:text-red-400"
+                title="Delete"
+              >
+                {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+              </button>
+            </>
+          )
+        }
+        title={<h4 className={entryTitleClass}>{title}</h4>}
+        meta={<p className={entryMetaClass}>{position}</p>}
+      >
+        <PointList points={points} />
+      </Entry>
 
       {isEditOpen && (
         <EditWorkExperienceModal

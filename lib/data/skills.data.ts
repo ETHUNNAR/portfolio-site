@@ -24,7 +24,7 @@ export const getSkillCategories = (t: Translations): SkillCategory[] => [
   {
     title: t.skillCategories.backendData,
     icon: Database,
-    skills: ["Node.js", "RESTful APIs", "Firebase", "PostgreSQL"],
+    skills: ["Node.js", "RESTful APIs", "Firebase", "PostgreSQL", "Prisma", "Redis"],
   },
   {
     title: t.skillCategories.mobile,
@@ -39,7 +39,7 @@ export const getSkillCategories = (t: Translations): SkillCategory[] => [
   {
     title: t.skillCategories.cloudServices,
     icon: Cloud,
-    skills: ["Firebase", "Pewer.js (serverless platform)", "Vercel"],
+    skills: ["Firebase", "Puter.js", "Vercel", "Sanity", "Sentry"],
   },
   {
     title: t.skillCategories.testing,

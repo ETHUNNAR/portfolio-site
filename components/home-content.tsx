@@ -55,19 +55,7 @@ const Footer = dynamic(
 );
 
 function SectionSkeleton({ height = "h-64" }: { height?: string }) {
-  return (
-    <div className={`py-20 px-6 ${height} animate-pulse`}>
-      <div className="max-w-6xl mx-auto">
-        <div className="h-10 w-64 bg-surface-lighter rounded-lg mx-auto mb-4" />
-        <div className="h-5 w-96 bg-surface-light rounded-lg mx-auto mb-12" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-32 bg-surface-light rounded-2xl" />
-          <div className="h-32 bg-surface-light rounded-2xl" />
-          <div className="h-32 bg-surface-light rounded-2xl" />
-        </div>
-      </div>
-    </div>
-  );
+  return <div className={height} />;
 }
 
 interface HomeContentProps {
@@ -145,6 +133,7 @@ export function HomeContent({ serverData }: HomeContentProps) {
         bio={t.bio}
         viewMyWorkText={t.viewMyWork}
         getInTouchText={t.getInTouch}
+        project={t.heroProject}
       />
 
       <SkillsSection

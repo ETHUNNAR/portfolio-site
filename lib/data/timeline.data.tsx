@@ -7,9 +7,24 @@ import { ProjectCard } from "@/components/timeline/project-card";
 
 export const getTimelineData = (t: Translations): TimelineItem[] => [
   {
+    title: "2026",
+    content: (
+      <WorkExperienceCard
+        label={t.workExperience}
+        title={t.forsia.title}
+        position={t.forsia.position}
+        summary={t.forsia.summary}
+        points={t.forsia.points}
+        resultLabel={t.selectedResult}
+        result={t.forsia.result}
+        technologies={["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Redis", "Sanity", "Sentry"]}
+      />
+    ),
+  },
+  {
     title: "2025",
     content: (
-      <div className="space-y-6">
+      <div className="space-y-12">
         <WorkExperienceCard
           label={t.workExperience}
           title={t.sneakerzone.title}
@@ -28,7 +43,7 @@ export const getTimelineData = (t: Translations): TimelineItem[] => [
   {
     title: "2024-2025",
     content: (
-      <div className="space-y-6">
+      <div className="space-y-12">
         <WorkExperienceCard
           label={t.workExperience}
           title={t.universalRobots.title}
@@ -41,10 +56,10 @@ export const getTimelineData = (t: Translations): TimelineItem[] => [
           title={t.migrationTool.title}
           description={t.migrationTool.description}
           metrics={[
-            { value: "2 weeks → 3 days", label: t.migrationTool.metrics.onboarding },
+            { value: t.migrationTool.metrics.onboardingValue, label: t.migrationTool.metrics.onboarding },
             { value: "98%", label: t.migrationTool.metrics.accuracy },
             { value: "40+", label: t.migrationTool.metrics.configs },
-            { value: "-45%", label: t.migrationTool.metrics.tickets },
+            { value: "−45%", label: t.migrationTool.metrics.tickets },
           ]}
           points={t.migrationTool.points}
         />
@@ -52,9 +67,9 @@ export const getTimelineData = (t: Translations): TimelineItem[] => [
     ),
   },
   {
-    title: "Projects",
+    title: t.projectsTitle,
     content: (
-      <div className="space-y-6">
+      <div className="space-y-12">
         <ProjectCard
           label={t.personalProject}
           secondaryLabel={t.serverless}
@@ -69,8 +84,7 @@ export const getTimelineData = (t: Translations): TimelineItem[] => [
           title={t.trackit.title}
           description={t.trackit.description}
           technologies={["Flutter", "Dart", "Firebase", "OCR", "Real-time Sync"]}
-          metricValue="95%"
-          metricLabel={t.trackit.accuracy}
+          metrics={[{ value: "95%", label: t.trackit.accuracy }]}
         />
       </div>
     ),

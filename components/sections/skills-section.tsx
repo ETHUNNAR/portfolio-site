@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LucideIcon, Trash2, Loader2 } from "lucide-react";
+import { Section } from "@/components/sections/section";
 import { EditableText } from "@/components/admin/editable-text";
 import { EditableList } from "@/components/admin/editable-list";
 import { AddSkillCategory } from "@/components/admin/add-skill-category";
@@ -23,13 +24,11 @@ interface SkillsSectionProps {
   onRefresh?: () => void;
 }
 
-function SkillCategoryCard({
+function SkillCategoryRow({
   category,
-  index,
   onDelete,
 }: {
   category: SkillCategoryWithId;
-  index: number;
   onDelete?: () => void;
 }) {
   const { isEditMode } = useAdmin();
@@ -50,51 +49,35 @@ function SkillCategoryCard({
   };
 
   return (
-    <div
-      className="glass rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 relative group section-fade-in"
-      style={{ animationDelay: `${index * 0.1}s` }}
-    >
-      {isEditMode && onDelete && (
-        <button
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="absolute top-4 right-4 p-2 text-neutral-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
-          title="Delete category"
-        >
-          {isDeleting ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <Trash2 className="w-4 h-4" />
-          )}
-        </button>
-      )}
-      <div className="flex items-center gap-3 mb-4">
-        <div className="p-2 rounded-lg bg-accent/10">
-          <category.icon className="w-5 h-5 text-accent" />
-        </div>
-        <EditableText
-          value={category.title}
-          table="skill_categories"
-          id={category.id}
-          field="title"
-          as="h3"
-          className="font-display text-lg font-semibold text-white"
-        />
-      </div>
+    <div className="group relative grid gap-2 border-b border-line py-5 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
+      <EditableText
+        value={category.title}
+        table="skill_categories"
+        id={category.id}
+        field="title"
+        as="h3"
+        className="font-medium text-ink"
+      />
       <EditableList
         items={category.skills}
         table="skill_categories"
         id={category.id}
         field="skills"
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap gap-x-6 gap-y-1 text-ink-secondary"
         isTranslated={false}
-        renderItem={(skill) => (
-          <span className="skill-badge px-3 py-1.5 text-sm bg-surface-light border border-neutral-800 text-neutral-300 rounded-lg">
-            {skill}
-          </span>
-        )}
+        renderItem={(skill) => <span>{skill}</span>}
         placeholder="Add a skill..."
       />
+      {isEditMode && onDelete && (
+        <button
+          onClick={handleDelete}
+          disabled={isDeleting}
+          className="absolute right-0 top-3 rounded-lg p-2 text-ink-muted opacity-0 transition-[color,background-color,opacity] hover:bg-red-500/10 hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100"
+          title="Delete category"
+        >
+          {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+        </button>
+      )}
     </div>
   );
 }
@@ -103,31 +86,17 @@ export function SkillsSection({ title, subtitle, categories, onRefresh }: Skills
   const { isEditMode } = useAdmin();
 
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 section-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-            {title}
-          </h2>
-          <p className="text-neutral-500 max-w-xl mx-auto">
-            {subtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((category, index) => (
-            <SkillCategoryCard
-              key={category.id}
-              category={category}
-              index={index}
-              onDelete={onRefresh}
-            />
-          ))}
-          {isEditMode && onRefresh && (
-            <AddSkillCategory onAdd={onRefresh} />
-          )}
-        </div>
+    <Section title={title} subtitle={subtitle}>
+      <div className="border-t border-line">
+        {categories.map((category) => (
+          <SkillCategoryRow key={category.id} category={category} onDelete={onRefresh} />
+        ))}
       </div>
-    </section>
+      {isEditMode && onRefresh && (
+        <div className="mt-6">
+          <AddSkillCategory onAdd={onRefresh} />
+        </div>
+      )}
+    </Section>
   );
 }

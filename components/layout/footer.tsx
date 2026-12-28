@@ -4,12 +4,10 @@ interface FooterProps {
 
 export function Footer({ footerText }: FooterProps) {
   return (
-    <footer className="py-8 px-6 border-t border-neutral-900">
-      <div className="max-w-6xl mx-auto text-center">
-        <p className="text-neutral-600 text-sm">
-          © {new Date().getFullYear()} Vi The Ngo. {footerText}
-        </p>
-      </div>
+    <footer className="border-t border-line px-6 py-8">
+      <p className="mx-auto max-w-6xl text-sm text-ink-muted">
+        © {new Date().getFullYear()} Vi The Ngo. {footerText}
+      </p>
     </footer>
   );
 }
