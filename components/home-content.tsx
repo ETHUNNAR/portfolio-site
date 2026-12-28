@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
+import { JourneySection } from "@/components/sections/journey-section";
 import { LanguagesSection } from "@/components/sections/languages-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { getLanguages } from "@/lib/data/languages.data";
@@ -24,6 +25,16 @@ export function HomeContent() {
         viewMyWorkText={t.viewMyWork}
         getInTouchText={t.getInTouch}
         project={t.heroProject}
+      />
+      <JourneySection
+        title={t.journey.title}
+        subtitle={t.journey.subtitle}
+        stops={[
+          { name: t.journey.start, detail: t.journey.startPlace },
+          { name: t.universalRobots.title, detail: "2024–2025" },
+          { name: "Sneakerzone", detail: "2025" },
+          { name: "Forsia", detail: t.journey.now },
+        ]}
       />
       <ExperienceSection
         title={t.experienceProjects}

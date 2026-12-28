@@ -6,6 +6,8 @@ export const translations = {
     location: "Odense, Denmark",
     name: "Vi The Ngo",
     title: "Full Stack Developer",
+    designs: { original: "Original design", latest: "New design" },
+    menu: { label: "Main menu", work: "Work", skills: "Skills", contact: "Contact" },
     bio: "I specialize in React, Next.js and TypeScript. I take ownership of the whole solution, from interface to integrations and operations, and I'm used to making complex systems simple for the people who use them.",
     viewMyWork: "View my work",
     getInTouch: "Get in touch",
@@ -17,6 +19,14 @@ export const translations = {
       after: "Now",
       afterValue: "In-house",
       parts: ["Frontend", "API", "Data", "Operations"],
+    },
+
+    journey: {
+      title: "The route so far",
+      subtitle: "Where I started and where I am now",
+      start: "Studies",
+      startPlace: "University of Southern Denmark",
+      now: "Now",
     },
 
     // Skills Section
@@ -155,6 +165,8 @@ export const translations = {
     location: "Odense, Danmark",
     name: "Vi The Ngo",
     title: "Full Stack Developer",
+    designs: { original: "Originalt design", latest: "Nyt design" },
+    menu: { label: "Hovedmenu", work: "Erfaring", skills: "Færdigheder", contact: "Kontakt" },
     bio: "Jeg har speciale i React, Next.js og TypeScript. Jeg tager ejerskab over hele løsningen, fra brugerflade til integrationer og drift, og er vant til at gøre komplekse systemer enkle for brugerne.",
     viewMyWork: "Se mit arbejde",
     getInTouch: "Kontakt mig",
@@ -166,6 +178,14 @@ export const translations = {
       after: "Nu",
       afterValue: "In-house",
       parts: ["Frontend", "API", "Data", "Drift"],
+    },
+
+    journey: {
+      title: "Ruten indtil nu",
+      subtitle: "Hvor jeg startede, og hvor jeg er nu",
+      start: "Studie",
+      startPlace: "Syddansk Universitet",
+      now: "Nu",
     },
 
     // Skills Section
@@ -256,7 +276,7 @@ export const translations = {
       metrics: {
         onboardingValue: "2 uger → 3 dage",
         onboarding: "Onboardingtid",
-        accuracy: "Konverteringsnøjagtighed",
+        accuracy: "Konverterings\u00adnøjagtighed",
         configs: "Konfigurationer analyseret",
         tickets: "Support tickets"
       },

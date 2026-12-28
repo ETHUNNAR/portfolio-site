@@ -154,6 +154,73 @@ button:focus-visible {
   }
 }
 
+/* Journey map: the contour drawing is a mask over a flat grey */
+.journey-terrain {
+  background: var(--background);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.journey-terrain > div {
+  background: #47474b;
+  mask: url("/map/contours-tall.svg") center / 100% 100% no-repeat;
+}
+
+@media (min-width: 1024px) {
+  .journey-terrain > div {
+    mask-image: url("/map/contours-wide.svg");
+  }
+}
+
+.journey-leg,
+.journey-stop {
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.journey-leg {
+  stroke-dasharray: 1;
+  animation-name: journeyLeg;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+.journey-stop {
+  animation-name: journeyStop;
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
+
+[data-visible="true"] .journey-leg,
+[data-visible="true"] .journey-stop {
+  animation-play-state: running;
+}
+
+@keyframes journeyLeg {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes journeyStop {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (scripting: none) {
+  .journey-leg,
+  .journey-stop {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-leg,
+  .journey-stop {
+    animation: none;
+  }
+}
+
 /* Timeline: [data-live] is set once the route draws itself on scroll */
 [data-live] .timeline-dot {
   transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out);
