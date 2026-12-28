@@ -1,10 +1,8 @@
-import { fetchAllServerData } from "@/lib/data/fetch-server";
 import { HomeContent } from "@/components/home-content";
 
-export const revalidate = 60; // Revalidate data every 60 seconds
+// Rebuild daily so the year in the footer stays current
+export const revalidate = 86400;
 
-export default async function Home() {
-  const serverData = await fetchAllServerData();
-
-  return <HomeContent serverData={serverData} />;
+export default function Home() {
+  return <HomeContent />;
 }

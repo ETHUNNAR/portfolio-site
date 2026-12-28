@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Sora } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
-import { AdminProvider } from "@/lib/admin-context";
 import { LanguageToggle } from "@/components/language-toggle";
-import { LazyEditModeToolbar } from "@/components/admin/lazy-edit-mode-toolbar";
 import { Analytics } from "@vercel/analytics/react";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -105,8 +103,6 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://vitals.vercel-insights.com" />
         <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
-        <link rel="preconnect" href="https://fdcetspaxgscoanjivwt.supabase.co" />
-        <link rel="dns-prefetch" href="https://fdcetspaxgscoanjivwt.supabase.co" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,18 +111,15 @@ export default function RootLayout({
       <body className="antialiased">
         <SmoothScroll>
           <LanguageProvider>
-            <AdminProvider>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:px-4 focus:py-2 focus:bg-ink focus:text-surface focus:rounded-lg"
-              >
-                Skip to main content
-              </a>
-              <LanguageToggle />
-              {children}
-              <LazyEditModeToolbar />
-              <Analytics />
-            </AdminProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:px-4 focus:py-2 focus:bg-ink focus:text-surface focus:rounded-lg"
+            >
+              Skip to main content
+            </a>
+            <LanguageToggle />
+            {children}
+            <Analytics />
           </LanguageProvider>
         </SmoothScroll>
       </body>

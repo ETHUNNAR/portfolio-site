@@ -38,12 +38,6 @@ button:focus-visible {
   background: rgba(199, 125, 78, 0.35);
 }
 
-/* Raised surface, used by the admin panels */
-.glass {
-  background: #1b1b1d;
-  border: 1px solid rgba(237, 237, 236, 0.09);
-}
-
 .hero-fade-in {
   animation: heroFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
