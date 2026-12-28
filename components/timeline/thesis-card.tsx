@@ -19,7 +19,6 @@ export function ThesisCard({
 }: ThesisCardProps) {
   return (
     <Entry
-      featured
       labels={[thesisLabel, deployedLabel]}
       title={<h4 className={entryTitleClass}>{title}</h4>}
     >

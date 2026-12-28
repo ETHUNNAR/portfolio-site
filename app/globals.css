@@ -64,10 +64,11 @@ button:focus-visible {
   transform: scale(0.97);
 }
 
-/* Hero plate: the copper line runs from day one to day three, and each pin
-   lands as the line reaches it. Waits until RouteReveal sees it on screen. */
+/* Hero plate: each pin slides from the agency's row to the in-house one
+   and turns copper, then the copper line joins them. Waits until RouteReveal sees it on screen. */
 .route-line,
-.route-pin {
+.route-pin,
+.route-pin-steel {
   animation-fill-mode: both;
   animation-play-state: paused;
 }
@@ -75,20 +76,27 @@ button:focus-visible {
 .route-line {
   animation-name: routeLine;
   animation-duration: 600ms;
-  animation-delay: 300ms;
+  animation-delay: 1200ms;
   animation-timing-function: var(--ease-in-out);
 }
 
 .route-pin {
   animation-name: routePin;
-  animation-duration: 200ms;
-  animation-timing-function: var(--ease-out);
-  transform-box: fill-box;
-  transform-origin: center;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The finished pin is copper, with the steel one faded out on top */
+.route-pin-steel {
+  opacity: 0;
+  animation-name: routePinSteel;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-in-out);
 }
 
 [data-visible="true"] .route-line,
-[data-visible="true"] .route-pin {
+[data-visible="true"] .route-pin,
+[data-visible="true"] .route-pin-steel {
   animation-play-state: running;
 }
 
@@ -103,19 +111,27 @@ button:focus-visible {
 
 @keyframes routePin {
   from {
-    opacity: 0;
-    transform: scale(0.95);
+    transform: translateY(-104px);
   }
   to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes routePinSteel {
+  from {
     opacity: 1;
-    transform: scale(1);
+  }
+  to {
+    opacity: 0;
   }
 }
 
 /* Without scripts nothing would start the reveal, so show it finished */
 @media (scripting: none) {
   .route-line,
-  .route-pin {
+  .route-pin,
+  .route-pin-steel {
     animation: none;
   }
 }
@@ -123,11 +139,57 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-in,
   .route-line,
-  .route-pin {
+  .route-pin,
+  .route-pin-steel {
     animation: none;
   }
 
   .pressable:active {
     transform: none;
+  }
+}
+
+/* Timeline: [data-live] is set once the route draws itself on scroll */
+[data-live] .timeline-dot {
+  transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out);
+}
+
+[data-live] li:not([data-reached]) .timeline-dot {
+  background-color: #131314;
+  border-color: #4a4a4e;
+  transform: scale(0.75);
+}
+
+[data-live] .timeline-year {
+  transition: color 400ms ease;
+}
+
+[data-live] li:not([data-reached]) .timeline-year {
+  color: #8b8b90;
+}
+
+[data-live] li[data-active] .timeline-year {
+  color: #e8a673;
+}
+
+[data-live] .timeline-entry {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+[data-live] li:not([data-seen]) .timeline-entry:not(:focus-within) {
+  opacity: 0.15;
+  transform: translateY(32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-tail {
+    display: none;
+  }
+}
+
+@media print {
+  [data-live] li .timeline-entry {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

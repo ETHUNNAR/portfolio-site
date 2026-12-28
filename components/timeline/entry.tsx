@@ -8,20 +8,15 @@ interface EntryProps {
   meta?: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
-  /** Raised plate, for the one entry that should lead */
-  featured?: boolean;
 }
 
 export const entryTitleClass = "text-xl font-medium text-ink";
 export const entryMetaClass = "mt-1 text-sm text-ink-secondary";
 
-export function Entry({ labels, title, meta, children, actions, featured }: EntryProps) {
+export function Entry({ labels, title, meta, children, actions }: EntryProps) {
   return (
     <article
-      className={cn(
-        "group relative",
-        featured && "rounded-2xl border border-line bg-surface-light p-5 sm:p-8"
-      )}
+      className="group relative"
     >
       {actions && (
         <div className="absolute right-0 top-0 z-10 flex gap-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">

@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 
-/** Starts the plate's copper line once, when most of it is on screen. */
+/** Starts the plate's handover animation once, when most of it is on screen. */
 export function RouteReveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -18,7 +18,8 @@ export function RouteReveal({ children }: { children: ReactNode }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.8 }
+      // Wait until it is clear of the bottom edge of the screen
+      { threshold: 0.8, rootMargin: "0px 0px -15% 0px" }
     );
     observer.observe(element);
     return () => observer.disconnect();

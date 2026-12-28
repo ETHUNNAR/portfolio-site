@@ -10,13 +10,13 @@ export const translations = {
     viewMyWork: "View my work",
     getInTouch: "Get in touch",
     heroProject: {
-      title: "Migration tool for Polyscope X",
-      context: "Bachelor's thesis, in production at Universal Robots",
-      before: "Onboarding before",
-      beforeValue: "2 weeks",
-      after: "With the tool",
-      afterValue: "3 days",
-      caption: "One hole per day of onboarding",
+      title: "Customer portal at Forsia Forsikring",
+      context: "Taken over from an external agency, with me as the only in-house developer",
+      before: "Developed by",
+      beforeValue: "External agency",
+      after: "Now",
+      afterValue: "In-house",
+      parts: ["Frontend", "API", "Data", "Operations"],
     },
 
     // Skills Section
@@ -159,13 +159,13 @@ export const translations = {
     viewMyWork: "Se mit arbejde",
     getInTouch: "Kontakt mig",
     heroProject: {
-      title: "Migreringsværktøj til Polyscope X",
-      context: "Bachelorprojekt, i produktion hos Universal Robots",
-      before: "Onboarding før",
-      beforeValue: "2 uger",
-      after: "Med værktøjet",
-      afterValue: "3 dage",
-      caption: "Ét hul pr. dags onboarding",
+      title: "Kundeportal hos Forsia Forsikring",
+      context: "Overtaget fra et eksternt bureau, med mig som eneste interne udvikler",
+      before: "Udviklet af",
+      beforeValue: "Eksternt bureau",
+      after: "Nu",
+      afterValue: "In-house",
+      parts: ["Frontend", "API", "Data", "Drift"],
     },
 
     // Skills Section
